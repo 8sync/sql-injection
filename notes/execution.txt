@@ -1,0 +1,7 @@
+check sqlLite data:
+1) sqlite3 users.db
+2) SELECT * FROM users;
+[1|admin|12345],
+[2|user|125]
+
+execute web : python index.py
